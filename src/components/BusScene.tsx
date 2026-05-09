@@ -7,12 +7,14 @@ type BusSceneProps = {
 export function BusScene({ session }: BusSceneProps) {
   return (
     <section className="bus-scene" aria-label="Stylized night bus interior">
+      <div className="route-badge">88</div>
       <div className="bus-ceiling">
         <span />
         <span />
         <span />
       </div>
       <div className="window">
+        <div className="window-reflection" />
         <div className="rain" />
         <div className="city-lights city-lights-a" />
         <div className="city-lights city-lights-b" />
@@ -23,7 +25,7 @@ export function BusScene({ session }: BusSceneProps) {
         <div className="pole pole-right" />
         <div className="seat-row">
           <span className="seat" />
-          <span className="seat" />
+          <span className="seat bag-seat" />
           <span className="seat occupied" />
           <span className="seat" />
         </div>

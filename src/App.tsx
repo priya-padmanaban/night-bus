@@ -96,6 +96,9 @@ export default function App() {
   const audioRef = useRef<ReturnType<typeof createAmbientEngine> | null>(null);
 
   const route = routes.find((item) => item.id === session.routeId) ?? routes[0];
+  const actionsUntilStop = session.isComplete
+    ? 0
+    : Math.max(1, ACTIONS_PER_STOP - session.actionsSinceLastStop);
   const discoveredTitle = useMemo(
     () => discoveries.find((discovery) => discovery.id === latestDiscoveryId)?.title,
     [latestDiscoveryId],
@@ -220,7 +223,7 @@ export default function App() {
       </div>
 
       <div className="ride-layout">
-        <RouteStatus session={session} observations={session.actionCount} />
+        <RouteStatus session={session} observations={session.actionCount} actionsUntilStop={actionsUntilStop} />
         <div className="ride-core">
           <BusScene session={session} />
           {session.isComplete ? (
@@ -234,7 +237,11 @@ export default function App() {
             />
           ) : (
             <>
-              <TextPanel observation={observation} latestDiscovery={discoveredTitle} />
+              <TextPanel
+                observation={observation}
+                latestDiscovery={discoveredTitle}
+                actionsUntilStop={actionsUntilStop}
+              />
               <ActionPanel disabled={session.isComplete} onSelect={handleSelectAction} />
             </>
           )}

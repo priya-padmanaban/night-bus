@@ -17,13 +17,16 @@ type ActionPanelProps = {
 
 export function ActionPanel({ disabled, onSelect }: ActionPanelProps) {
   return (
-    <nav className="action-panel" aria-label="Ride actions">
-      {actions.map(({ type, label, Icon }) => (
-        <button key={type} type="button" disabled={disabled} onClick={() => onSelect(type)}>
-          <Icon aria-hidden="true" size={18} />
-          <span>{label}</span>
-        </button>
-      ))}
-    </nav>
+    <section className="action-shell">
+      <span className="action-label">Where your attention goes</span>
+      <nav className="action-panel" aria-label="Ride actions">
+        {actions.map(({ type, label, Icon }) => (
+          <button key={type} type="button" disabled={disabled} onClick={() => onSelect(type)}>
+            <Icon aria-hidden="true" size={18} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
+    </section>
   );
 }

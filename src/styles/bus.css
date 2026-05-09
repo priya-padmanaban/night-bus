@@ -5,12 +5,31 @@
   border: 1px solid rgba(205, 218, 207, 0.14);
   border-radius: 8px;
   background:
+    radial-gradient(circle at 72% 24%, rgba(227, 179, 101, 0.1), transparent 18rem),
     linear-gradient(180deg, rgba(240, 235, 190, 0.12), transparent 21%),
     linear-gradient(140deg, #161c1d 0%, #0c1113 48%, #151412 100%);
   box-shadow:
     inset 0 0 80px rgba(0, 0, 0, 0.55),
     0 24px 80px rgba(0, 0, 0, 0.36);
   animation: bus-sway 6s ease-in-out infinite;
+}
+
+.route-badge {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 18px;
+  width: 54px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(227, 179, 101, 0.36);
+  border-radius: 6px;
+  color: #f3d395;
+  background: rgba(31, 22, 12, 0.62);
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 0 24px rgba(227, 179, 101, 0.13);
 }
 
 .bus-ceiling {
@@ -46,6 +65,17 @@
     0 12px 44px rgba(0, 0, 0, 0.34);
 }
 
+.window-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 0 31%, rgba(255, 255, 255, 0.12) 32%, transparent 35% 62%, rgba(255, 255, 255, 0.06) 63%, transparent 66%),
+    radial-gradient(ellipse at 42% 80%, rgba(232, 236, 231, 0.08), transparent 16%);
+  mix-blend-mode: screen;
+}
+
 .window::before,
 .window::after {
   content: "";
@@ -62,6 +92,7 @@
 
 .rain {
   position: absolute;
+  z-index: 1;
   inset: -40%;
   opacity: 0.35;
   background-image: repeating-linear-gradient(
@@ -75,6 +106,7 @@
 
 .city-lights {
   position: absolute;
+  z-index: 0;
   inset: 18% -80px 28%;
   background-repeat: repeat-x;
   background-size: 460px 100%;
@@ -116,7 +148,8 @@
   inset: auto 0 0;
   height: 145px;
   background:
-    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.42)),
+    radial-gradient(ellipse at 50% 100%, rgba(227, 179, 101, 0.16), transparent 45%),
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.46)),
     linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 24% 76%, rgba(255, 255, 255, 0.035));
 }
 
@@ -157,6 +190,15 @@
   box-shadow: inset 0 12px 22px rgba(255, 255, 255, 0.03);
 }
 
+.seat::after {
+  content: "";
+  display: block;
+  width: 78%;
+  height: 1px;
+  margin: 16px auto 0;
+  background: rgba(255, 255, 255, 0.07);
+}
+
 .seat.occupied::before {
   content: "";
   display: block;
@@ -166,6 +208,39 @@
   border-radius: 50% 50% 42% 42%;
   background: #151817;
   box-shadow: 0 36px 0 16px #141817;
+}
+
+.seat.occupied::after {
+  margin-top: 28px;
+}
+
+.bag-seat {
+  position: relative;
+}
+
+.bag-seat::before {
+  content: "";
+  position: absolute;
+  right: 22%;
+  bottom: 12px;
+  width: 28px;
+  height: 31px;
+  border-radius: 6px 6px 9px 9px;
+  background: linear-gradient(180deg, #2b6d86, #17485e);
+  box-shadow:
+    inset 0 9px 0 rgba(255, 255, 255, 0.06),
+    0 8px 14px rgba(0, 0, 0, 0.24);
+}
+
+.bag-seat::after {
+  width: 14px;
+  height: 8px;
+  margin: 21px 0 0 auto;
+  border: 2px solid rgba(170, 215, 225, 0.42);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  transform: translateX(-26px);
 }
 
 .floor-glow {
@@ -188,6 +263,7 @@
   color: rgba(232, 236, 231, 0.68);
   background: rgba(0, 0, 0, 0.28);
   font-size: 0.78rem;
+  text-transform: lowercase;
 }
 
 @keyframes lights-pass {
