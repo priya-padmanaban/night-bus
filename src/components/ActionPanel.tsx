@@ -1,0 +1,29 @@
+import { Ear, Footprints, MapPinned, Signpost, UsersRound, Wind } from "lucide-react";
+import type { ActionType } from "../types";
+
+const actions: Array<{ type: ActionType; label: string; Icon: typeof Wind }> = [
+  { type: "window", label: "Look out the window", Icon: Wind },
+  { type: "passengers", label: "Watch the passengers", Icon: UsersRound },
+  { type: "signs", label: "Read the bus signs", Icon: Signpost },
+  { type: "floor", label: "Look at the floor", Icon: Footprints },
+  { type: "listen", label: "Listen closely", Icon: Ear },
+  { type: "nextStop", label: "Check the next stop", Icon: MapPinned },
+];
+
+type ActionPanelProps = {
+  disabled: boolean;
+  onSelect: (action: ActionType) => void;
+};
+
+export function ActionPanel({ disabled, onSelect }: ActionPanelProps) {
+  return (
+    <nav className="action-panel" aria-label="Ride actions">
+      {actions.map(({ type, label, Icon }) => (
+        <button key={type} type="button" disabled={disabled} onClick={() => onSelect(type)}>
+          <Icon aria-hidden="true" size={18} />
+          <span>{label}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}

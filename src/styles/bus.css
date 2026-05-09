@@ -1,0 +1,242 @@
+.bus-scene {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(205, 218, 207, 0.14);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(240, 235, 190, 0.12), transparent 21%),
+    linear-gradient(140deg, #161c1d 0%, #0c1113 48%, #151412 100%);
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.55),
+    0 24px 80px rgba(0, 0, 0, 0.36);
+  animation: bus-sway 6s ease-in-out infinite;
+}
+
+.bus-ceiling {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 72px;
+  display: flex;
+  justify-content: space-around;
+  padding: 18px 12%;
+  background: linear-gradient(180deg, rgba(230, 220, 170, 0.14), transparent);
+}
+
+.bus-ceiling span {
+  width: clamp(70px, 12vw, 140px);
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(232, 224, 174, 0.34);
+  filter: blur(0.4px);
+  box-shadow: 0 0 28px rgba(231, 209, 139, 0.22);
+}
+
+.window {
+  position: absolute;
+  inset: 74px 7% 118px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 185, 190, 0.18);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(30, 46, 54, 0.82), rgba(8, 14, 18, 0.92)),
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  box-shadow:
+    inset 0 0 38px rgba(0, 0, 0, 0.68),
+    0 12px 44px rgba(0, 0, 0, 0.34);
+}
+
+.window::before,
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: rgba(200, 215, 210, 0.13);
+}
+
+.window::after {
+  inset: 0 50% 0 auto;
+  transform: translateX(-140px);
+}
+
+.rain {
+  position: absolute;
+  inset: -40%;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0 13px,
+    rgba(210, 232, 236, 0.3) 14px,
+    transparent 16px
+  );
+  animation: rain-slide 900ms linear infinite;
+}
+
+.city-lights {
+  position: absolute;
+  inset: 18% -80px 28%;
+  background-repeat: repeat-x;
+  background-size: 460px 100%;
+  filter: blur(0.5px);
+  animation: lights-pass 18s linear infinite;
+}
+
+.city-lights-a {
+  background-image:
+    radial-gradient(circle at 10% 72%, rgba(227, 179, 101, 0.95) 0 4px, transparent 5px),
+    radial-gradient(circle at 21% 42%, rgba(130, 168, 217, 0.75) 0 3px, transparent 4px),
+    radial-gradient(circle at 39% 64%, rgba(157, 206, 177, 0.8) 0 5px, transparent 6px),
+    radial-gradient(circle at 62% 30%, rgba(235, 226, 180, 0.75) 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 58%, rgba(227, 179, 101, 0.9) 0 4px, transparent 5px);
+}
+
+.city-lights-b {
+  opacity: 0.58;
+  transform: translateY(34px);
+  animation-duration: 28s;
+  animation-direction: reverse;
+  background-image:
+    linear-gradient(90deg, transparent 0 12%, rgba(200, 226, 221, 0.34) 12% 18%, transparent 18% 100%),
+    linear-gradient(90deg, transparent 0 43%, rgba(227, 179, 101, 0.22) 43% 51%, transparent 51% 100%);
+}
+
+.street-line {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 18%;
+  height: 1px;
+  background: rgba(227, 179, 101, 0.28);
+  box-shadow: 0 14px 0 rgba(227, 179, 101, 0.09);
+}
+
+.interior {
+  position: absolute;
+  inset: auto 0 0;
+  height: 145px;
+  background:
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.42)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 24% 76%, rgba(255, 255, 255, 0.035));
+}
+
+.pole {
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  height: 260px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6a7772, #d6ddcc, #606b66);
+  opacity: 0.72;
+}
+
+.pole-left {
+  left: 21%;
+}
+
+.pole-right {
+  right: 24%;
+}
+
+.seat-row {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(48px, 1fr));
+  gap: clamp(12px, 4vw, 42px);
+}
+
+.seat {
+  height: 72px;
+  border-radius: 18px 18px 6px 6px;
+  background:
+    linear-gradient(180deg, rgba(57, 73, 70, 0.98), rgba(25, 32, 33, 0.98)),
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, 0.04) 8px 9px);
+  box-shadow: inset 0 12px 22px rgba(255, 255, 255, 0.03);
+}
+
+.seat.occupied::before {
+  content: "";
+  display: block;
+  width: 42%;
+  height: 42px;
+  margin: -28px auto 0;
+  border-radius: 50% 50% 42% 42%;
+  background: #151817;
+  box-shadow: 0 36px 0 16px #141817;
+}
+
+.floor-glow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 18px;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse, rgba(227, 179, 101, 0.18), transparent 70%);
+}
+
+.scene-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  border: 1px solid rgba(205, 218, 207, 0.12);
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: rgba(232, 236, 231, 0.68);
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.78rem;
+}
+
+@keyframes lights-pass {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-460px);
+  }
+}
+
+@keyframes rain-slide {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-32px, 42px);
+  }
+}
+
+@keyframes bus-sway {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@media (max-width: 640px) {
+  .bus-scene {
+    min-height: 330px;
+  }
+
+  .window {
+    inset-inline: 5%;
+    bottom: 110px;
+  }
+
+  .seat-row {
+    grid-template-columns: repeat(2, minmax(80px, 1fr));
+    gap: 12px;
+  }
+
+  .seat:nth-child(n + 3) {
+    display: none;
+  }
+}
