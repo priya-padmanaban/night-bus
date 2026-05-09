@@ -7,8 +7,8 @@ import { DiscoveryPanel } from "./components/DiscoveryPanel";
 import { RideSummary } from "./components/RideSummary";
 import { RouteStatus } from "./components/RouteStatus";
 import { TextPanel } from "./components/TextPanel";
-import { discoveries } from "./data/discoveries";
-import { endingLines, routes } from "./data/routes";
+import { discoveries, endings, getStorylineTitle } from "./data/content";
+import { routes } from "./data/routes";
 import { createRideSession } from "./state/rideReducer";
 import { resetProgress, saveProgress, loadProgress, defaultProgress } from "./state/storage";
 import { selectSnippet, weightedRandom } from "./state/selectors";
@@ -38,6 +38,21 @@ function markDiscovery(progress: SavedProgress, discoveryId: string): { progress
       },
     },
   };
+}
+
+function selectEnding(session: RideSession, progress: SavedProgress) {
+  const discovered = new Set([...progress.discoveredIds, ...session.newDiscoveryIds]);
+  const eligible = endings.filter((ending) => {
+    const discoveriesMatch = ending.requiredDiscoveryIds?.every((id) => discovered.has(id)) ?? true;
+    const storylineMatch =
+      !ending.requiredStorylineId ||
+      (session.storylineStages[ending.requiredStorylineId] ?? 0) >= (ending.requiredStorylineStage ?? 1);
+    return discoveriesMatch && storylineMatch;
+  });
+
+  const bestPriority = Math.max(...eligible.map((ending) => ending.priority));
+  const best = eligible.filter((ending) => ending.priority === bestPriority);
+  return weightedRandom(best);
 }
 
 function createAmbientEngine() {
@@ -92,7 +107,7 @@ export default function App() {
   });
   const [latestDiscoveryId, setLatestDiscoveryId] = useState<string | undefined>();
   const [discoveriesOpen, setDiscoveriesOpen] = useState(false);
-  const [endingLine, setEndingLine] = useState(() => weightedRandom(endingLines.map((text) => ({ text }))).text);
+  const [ending, setEnding] = useState(() => selectEnding(createRideSession(), defaultProgress));
   const audioRef = useRef<ReturnType<typeof createAmbientEngine> | null>(null);
 
   const route = routes.find((item) => item.id === session.routeId) ?? routes[0];
@@ -103,6 +118,11 @@ export default function App() {
     () => discoveries.find((discovery) => discovery.id === latestDiscoveryId)?.title,
     [latestDiscoveryId],
   );
+  const activeStoryline = useMemo(() => {
+    const entries = Object.entries(session.storylineStages).filter(([, stage]) => stage > 0);
+    const latest = entries.at(-1);
+    return latest ? `${getStorylineTitle(latest[0])}: stage ${latest[1]}` : undefined;
+  }, [session.storylineStages]);
 
   useEffect(() => {
     saveProgress(progress);
@@ -138,10 +158,11 @@ export default function App() {
     updateProgress({ ...progress, audioEnabled });
   }
 
-  function completeRide(nextSession: RideSession) {
+  function completeRide(nextSession: RideSession, latestProgress = progress) {
     setSession({ ...nextSession, isComplete: true });
-    updateProgress({ ...progress, completedRideCount: progress.completedRideCount + 1 });
-    setEndingLine(weightedRandom(endingLines.map((text) => ({ text }))).text);
+    const completedProgress = { ...latestProgress, completedRideCount: latestProgress.completedRideCount + 1 };
+    updateProgress(completedProgress);
+    setEnding(selectEnding(nextSession, completedProgress));
     setObservation({ kind: "ending", text: "The last doors open into depot light. The ride has finished, though the night has not." });
   }
 
@@ -164,6 +185,13 @@ export default function App() {
     const actionCount = session.actionCount + 1;
     const actionsSinceLastStop = session.actionsSinceLastStop + 1;
     const shownSnippetIds = snippet.repeatable ? session.shownSnippetIds : [...session.shownSnippetIds, snippet.id];
+    const storylineStages =
+      snippet.storylineId && snippet.stageAdvanceTo
+        ? {
+            ...session.storylineStages,
+            [snippet.storylineId]: Math.max(session.storylineStages[snippet.storylineId] ?? 0, snippet.stageAdvanceTo),
+          }
+        : session.storylineStages;
     const shouldAdvance = actionsSinceLastStop >= ACTIONS_PER_STOP;
     const nextStopIndex = shouldAdvance
       ? Math.min(session.currentStopIndex + 1, route.stops.length - 1)
@@ -176,6 +204,7 @@ export default function App() {
       currentStopIndex: nextStopIndex,
       shownSnippetIds,
       newDiscoveryIds,
+      storylineStages,
     };
 
     updateProgress(nextProgress);
@@ -185,7 +214,7 @@ export default function App() {
       setObservation({ kind: "transition", text: transitionText });
 
       if (nextStopIndex >= route.stops.length - 1) {
-        completeRide(nextSession);
+        completeRide(nextSession, nextProgress);
         return;
       }
     } else {
@@ -202,7 +231,7 @@ export default function App() {
       text: "The bus is already moving. A new route number glows in the same old rain.",
     });
     setLatestDiscoveryId(undefined);
-    setEndingLine(weightedRandom(endingLines.map((text) => ({ text }))).text);
+    setEnding(selectEnding(createRideSession(), progress));
   }
 
   function handleResetProgress() {
@@ -231,7 +260,8 @@ export default function App() {
               routeName={route.name}
               observations={session.actionCount}
               newDiscoveries={session.newDiscoveryIds.length}
-              endingLine={endingLine}
+              endingTitle={ending.title}
+              endingLine={ending.text}
               completedRides={progress.completedRideCount}
               onRideAgain={startNewRide}
             />
@@ -240,6 +270,7 @@ export default function App() {
               <TextPanel
                 observation={observation}
                 latestDiscovery={discoveredTitle}
+                activeStoryline={activeStoryline}
                 actionsUntilStop={actionsUntilStop}
               />
               <ActionPanel disabled={session.isComplete} onSelect={handleSelectAction} />
@@ -251,6 +282,7 @@ export default function App() {
       <DiscoveryPanel
         open={discoveriesOpen}
         progress={progress}
+        session={session}
         onClose={() => setDiscoveriesOpen(false)}
         onReset={handleResetProgress}
       />

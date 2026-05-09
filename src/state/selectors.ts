@@ -1,4 +1,4 @@
-import { snippets } from "../data/snippets";
+import { snippets } from "../data/content";
 import type { ActionType, RideSession, SavedProgress, Snippet } from "../types";
 
 export function getEligibleSnippets(params: {
@@ -17,6 +17,9 @@ export function getEligibleSnippets(params: {
       !snippet.requiredPassengerId || session.activePassengerIds.includes(snippet.requiredPassengerId);
     const discoveryMatches =
       !snippet.requiredDiscoveryId || savedProgress.discoveredIds.includes(snippet.requiredDiscoveryId);
+    const storylineMatches =
+      !snippet.requiredStorylineStage ||
+      (snippet.storylineId && (session.storylineStages[snippet.storylineId] ?? 0) >= snippet.requiredStorylineStage);
     const notShown = snippet.repeatable || !session.shownSnippetIds.includes(snippet.id);
 
     return (
@@ -26,6 +29,7 @@ export function getEligibleSnippets(params: {
       maxStopMatches &&
       passengerMatches &&
       discoveryMatches &&
+      storylineMatches &&
       notShown
     );
   });
@@ -59,7 +63,13 @@ export function selectSnippet(
   if (eligible.length > 0) return weightedRandom(eligible);
 
   const fallback = snippets.filter(
-    (snippet) => snippet.actionType === actionType && (!snippet.routeId || snippet.routeId === session.routeId),
+    (snippet) =>
+      snippet.actionType === actionType &&
+      (!snippet.routeId || snippet.routeId === session.routeId) &&
+      !snippet.requiredPassengerId &&
+      !snippet.requiredDiscoveryId &&
+      !snippet.requiredStorylineStage &&
+      !snippet.storylineId,
   );
   return weightedRandom(fallback);
 }

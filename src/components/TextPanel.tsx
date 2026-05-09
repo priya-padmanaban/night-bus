@@ -3,10 +3,11 @@ import type { Observation } from "../types";
 type TextPanelProps = {
   observation: Observation;
   latestDiscovery?: string;
+  activeStoryline?: string;
   actionsUntilStop: number;
 };
 
-export function TextPanel({ observation, latestDiscovery, actionsUntilStop }: TextPanelProps) {
+export function TextPanel({ observation, latestDiscovery, activeStoryline, actionsUntilStop }: TextPanelProps) {
   const stopRhythm =
     actionsUntilStop === 1 ? "1 glance until next stop" : `${actionsUntilStop} glances until next stop`;
 
@@ -20,6 +21,7 @@ export function TextPanel({ observation, latestDiscovery, actionsUntilStop }: Te
         {observation.text}
       </p>
       {latestDiscovery ? <div className="discovery-toast">New fragment: {latestDiscovery}</div> : null}
+      {!latestDiscovery && activeStoryline ? <div className="storyline-toast">{activeStoryline}</div> : null}
     </section>
   );
 }

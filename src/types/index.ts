@@ -32,7 +32,10 @@ export type Snippet = {
   maxStopIndex?: number;
   requiredPassengerId?: string;
   requiredDiscoveryId?: string;
+  requiredStorylineStage?: number;
   discoveryId?: string;
+  storylineId?: string;
+  stageAdvanceTo?: number;
   weight?: number;
   repeatable?: boolean;
 };
@@ -50,7 +53,34 @@ export type Discovery = {
   id: string;
   title: string;
   description: string;
-  category: "passenger" | "route" | "place" | "overheard" | "strange";
+  category: "passenger" | "route" | "place" | "overheard" | "strange" | "storyline";
+  storylineId?: string;
+};
+
+export type StorylineStage = {
+  stage: number;
+  title: string;
+  description: string;
+};
+
+export type Storyline = {
+  id: string;
+  title: string;
+  shortDescription: string;
+  triggerDiscoveryIds: string[];
+  requiredPassengerIds?: string[];
+  stages: StorylineStage[];
+  endingIds: string[];
+};
+
+export type Ending = {
+  id: string;
+  title: string;
+  text: string;
+  requiredDiscoveryIds?: string[];
+  requiredStorylineId?: string;
+  requiredStorylineStage?: number;
+  priority: number;
 };
 
 export type RideSession = {
@@ -61,6 +91,7 @@ export type RideSession = {
   activePassengerIds: string[];
   shownSnippetIds: string[];
   newDiscoveryIds: string[];
+  storylineStages: Record<string, number>;
   isComplete: boolean;
   moodTag: MoodTag;
 };

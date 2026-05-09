@@ -24,6 +24,7 @@ export function createRideSession(routeId = defaultRoute.id): RideSession {
     activePassengerIds: selectActivePassengers(route.id),
     shownSnippetIds: [],
     newDiscoveryIds: [],
+    storylineStages: {},
     isComplete: false,
     moodTag: weightedRandom(route.moodTags.map((tag: MoodTag) => ({ tag, weight: tag === "ordinary" ? 2 : 1 }))).tag,
   };

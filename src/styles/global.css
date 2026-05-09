@@ -275,7 +275,8 @@ h1 {
   animation: fade-in 260ms ease both;
 }
 
-.discovery-toast {
+.discovery-toast,
+.storyline-toast {
   position: absolute;
   right: 18px;
   bottom: 16px;
@@ -288,6 +289,12 @@ h1 {
   font-size: 0.9rem;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
   animation: toast-in 280ms ease both;
+}
+
+.storyline-toast {
+  color: rgba(238, 243, 238, 0.82);
+  border-color: rgba(130, 168, 217, 0.32);
+  background: rgba(31, 43, 55, 0.84);
 }
 
 .action-shell {
@@ -421,6 +428,83 @@ h1 {
   font-size: 1.55rem;
 }
 
+.discovery-panel header p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.fragments-scroll {
+  overflow: auto;
+  padding: 16px;
+}
+
+.fragment-section + .fragment-section {
+  margin-top: 18px;
+}
+
+.fragment-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.fragment-section-heading h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  letter-spacing: 0;
+}
+
+.fragment-section-heading span {
+  color: var(--subtle);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.storyline-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.storyline-card {
+  min-height: 122px;
+  border: 1px solid rgba(205, 218, 207, 0.11);
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.storyline-card.active {
+  border-color: rgba(130, 168, 217, 0.28);
+  background:
+    linear-gradient(180deg, rgba(130, 168, 217, 0.1), rgba(130, 168, 217, 0.04)),
+    rgba(255, 255, 255, 0.024);
+}
+
+.storyline-card span {
+  color: var(--blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.storyline-card h4 {
+  margin: 10px 0 7px;
+  font-size: 1rem;
+}
+
+.storyline-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+
 .icon-button {
   width: 38px;
   height: 38px;
@@ -433,12 +517,10 @@ h1 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  overflow: auto;
-  padding: 16px;
 }
 
 .discovery-card {
-  min-height: 148px;
+  min-height: 154px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
@@ -454,6 +536,11 @@ h1 {
     rgba(255, 255, 255, 0.028);
 }
 
+.discovery-card.locked {
+  min-height: 128px;
+  opacity: 0.68;
+}
+
 .discovery-card span,
 .discovery-card time {
   color: var(--green);
@@ -463,7 +550,11 @@ h1 {
   text-transform: uppercase;
 }
 
-.discovery-card h3 {
+.discovery-card.locked span {
+  color: var(--subtle);
+}
+
+.discovery-card h4 {
   margin: 10px 0 8px;
   font-size: 1rem;
 }
@@ -474,8 +565,16 @@ h1 {
   line-height: 1.55;
 }
 
-.discovery-card time {
+.discovery-card small {
+  display: block;
   margin-top: auto;
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.discovery-card time {
+  margin-top: 10px;
 }
 
 .danger {
@@ -562,6 +661,10 @@ h1 {
   }
 
   .discovery-list {
+    grid-template-columns: 1fr;
+  }
+
+  .storyline-strip {
     grid-template-columns: 1fr;
   }
 }
