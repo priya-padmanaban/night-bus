@@ -16,12 +16,12 @@ export function TextPanel({
   currentStopName,
 }: TextPanelProps) {
   const stopRhythm =
-    actionsUntilStop === 1 ? "1 glance until next stop" : `${actionsUntilStop} glances until next stop`;
+    actionsUntilStop === 1 ? "1 glance until doors" : `${actionsUntilStop} glances until doors`;
 
   return (
     <section className="text-panel" aria-live="polite">
       <div className="text-panel-header">
-        <span>{observation.kind === "transition" ? "Doors opening" : "Observation log"}</span>
+        <span>{observation.kind === "transition" ? "Doors opening" : "Noticed"}</span>
         <span>02:17 / {currentStopName}</span>
         <span>{stopRhythm}</span>
       </div>

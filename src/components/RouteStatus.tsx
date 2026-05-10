@@ -1,20 +1,21 @@
 import { routes } from "../data/routes";
-import type { RideSession } from "../types";
+import type { ActionType, RideSession } from "../types";
 
 type RouteStatusProps = {
+  attentionPreview?: ActionType;
   session: RideSession;
   observations: number;
   actionsUntilStop: number;
 };
 
-export function RouteStatus({ session, observations, actionsUntilStop }: RouteStatusProps) {
+export function RouteStatus({ attentionPreview, session, observations, actionsUntilStop }: RouteStatusProps) {
   const route = routes.find((item) => item.id === session.routeId) ?? routes[0];
   const stop = route.stops[session.currentStopIndex] ?? route.stops[route.stops.length - 1];
   const nextStop = route.stops[Math.min(session.currentStopIndex + 1, route.stops.length - 1)];
   const progress = ((session.currentStopIndex + 1) / route.stops.length) * 100;
 
   return (
-    <aside className="route-status" aria-label="Route status">
+    <aside className={`route-status${attentionPreview ? ` preview-${attentionPreview}` : ""}`} aria-label="Route status">
       <div>
         <span className="eyebrow">Now riding</span>
         <h1>
@@ -33,13 +34,16 @@ export function RouteStatus({ session, observations, actionsUntilStop }: RouteSt
         <strong>{stop.name}</strong>
         <span>Next stop</span>
         <strong>{session.isComplete ? "End of line" : nextStop.name}</strong>
-        <span>Until doors open</span>
+        <span>Glances until doors</span>
         <strong>{session.isComplete ? "0" : actionsUntilStop}</strong>
-        <span>Observations</span>
+        <span>Noticed</span>
         <strong>{observations}</strong>
       </div>
-      <div className="progress-track" aria-label={`Stop ${session.currentStopIndex + 1} of ${route.stops.length}`}>
-        <span style={{ width: `${progress}%` }} />
+      <div className="progress-ticket" aria-label={`Ride record: stop ${session.currentStopIndex + 1} of ${route.stops.length}`}>
+        <span>ride record</span>
+        <div className="progress-track">
+          <span style={{ width: `${progress}%` }} />
+        </div>
       </div>
       <ol className="stop-timeline" aria-label="Route stops">
         {route.stops.map((item, index) => (

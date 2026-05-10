@@ -248,12 +248,17 @@ export default function App() {
         />
         <button type="button" className="discoveries-button" onClick={() => setDiscoveriesOpen(true)}>
           <BookOpen aria-hidden="true" size={18} />
-          <span>{progress.discoveredIds.length} fragments</span>
+          <span>{progress.discoveredIds.length} fragments found</span>
         </button>
       </div>
 
       <div className="ride-layout">
-        <RouteStatus session={session} observations={session.actionCount} actionsUntilStop={actionsUntilStop} />
+        <RouteStatus
+          attentionPreview={attentionPreview}
+          session={session}
+          observations={session.actionCount}
+          actionsUntilStop={actionsUntilStop}
+        />
         <div className={session.isComplete ? "ride-core complete" : "ride-core"}>
           <BusScene session={session} ambientEnabled={progress.audioEnabled} attentionPreview={attentionPreview} />
           {session.isComplete ? (

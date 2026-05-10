@@ -37,6 +37,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 button {
@@ -71,46 +72,49 @@ button:disabled {
 .app-shell {
   width: min(1220px, calc(100% - 32px));
   margin: 0 auto;
-  min-height: 100vh;
-  padding: 12px 0 22px;
+  height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0 12px;
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
   z-index: 12;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin: -4px 0 10px;
-  padding: 4px 0 6px;
-  background: linear-gradient(180deg, rgba(8, 12, 14, 0.96), rgba(8, 12, 14, 0.64) 76%, transparent);
-  backdrop-filter: blur(12px);
+  flex: 0 0 auto;
+  margin: 0 0 8px;
+  padding: 0;
 }
 
 .audio-control {
-  min-height: 40px;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0 10px 0 0;
-  background: rgba(14, 20, 22, 0.72);
+  gap: 8px;
+  border: 1px solid rgba(205, 218, 207, 0.09);
+  border-radius: 999px;
+  padding: 0 11px 0 3px;
+  color: rgba(180, 194, 187, 0.74);
+  background: rgba(9, 13, 14, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.012);
 }
 
 .audio-toggle,
 .discoveries-button,
 .text-button {
-  min-height: 40px;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  border-radius: 6px;
-  padding: 0 13px;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 0 11px;
   color: rgba(238, 243, 238, 0.88);
-  background: rgba(14, 20, 22, 0.72);
+  background: rgba(14, 20, 22, 0.58);
+  font-size: 0.78rem;
 }
 
 .audio-control .audio-toggle {
@@ -119,52 +123,84 @@ button:disabled {
 }
 
 .audio-toggle[aria-pressed="true"] {
-  border-color: rgba(157, 206, 177, 0.46);
-  color: #f1fff4;
+  border-color: rgba(157, 206, 177, 0.22);
+  color: rgba(223, 239, 228, 0.9);
   background:
-    linear-gradient(90deg, rgba(157, 206, 177, 0.13), rgba(227, 179, 101, 0.08)),
-    rgba(14, 20, 22, 0.8);
+    linear-gradient(90deg, rgba(157, 206, 177, 0.08), rgba(227, 179, 101, 0.035)),
+    rgba(14, 20, 22, 0.58);
 }
 
 .audio-control:has(.audio-toggle[aria-pressed="true"]) {
-  border-color: rgba(157, 206, 177, 0.46);
+  border-color: rgba(157, 206, 177, 0.2);
   background:
-    linear-gradient(90deg, rgba(157, 206, 177, 0.09), rgba(227, 179, 101, 0.045)),
-    rgba(14, 20, 22, 0.8);
+    linear-gradient(90deg, rgba(157, 206, 177, 0.045), rgba(227, 179, 101, 0.025)),
+    rgba(9, 13, 14, 0.54);
 }
 
 .volume-control {
-  width: 176px;
+  width: 156px;
   display: grid;
-  grid-template-columns: auto minmax(64px, 1fr) 3.4ch;
-  gap: 8px;
+  grid-template-columns: auto minmax(48px, 1fr) 3.4ch;
+  gap: 6px;
   align-items: center;
-  color: rgba(238, 243, 238, 0.72);
-  font-size: 0.78rem;
+  color: rgba(192, 203, 197, 0.66);
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
 .volume-control span {
-  color: var(--muted);
+  color: rgba(154, 167, 160, 0.66);
   text-transform: uppercase;
 }
 
 .volume-control strong {
-  color: var(--ink);
-  font-size: 0.78rem;
+  color: rgba(224, 231, 224, 0.74);
+  font-size: 0.7rem;
   text-align: right;
 }
 
 .volume-control input {
   width: 100%;
-  accent-color: var(--green);
+  height: 3px;
+  accent-color: rgba(127, 163, 145, 0.72);
 }
 
 .speed-control input {
-  accent-color: var(--amber);
+  accent-color: rgba(197, 145, 76, 0.64);
+}
+
+.speed-control {
+  grid-template-columns: auto auto minmax(48px, 1fr) 3.4ch;
+  width: 168px;
+}
+
+.speed-control svg {
+  color: rgba(197, 145, 76, 0.58);
+}
+
+.discoveries-button {
+  position: relative;
+  border-color: rgba(227, 179, 101, 0.18);
+  color: rgba(232, 220, 190, 0.88);
+  background:
+    linear-gradient(100deg, rgba(227, 179, 101, 0.1), transparent 54%),
+    rgba(18, 15, 12, 0.58);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%, 5px 50%);
+}
+
+.discoveries-button::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, rgba(227, 179, 101, 0.24) 0 2px, transparent 2px 4px);
 }
 
 .ride-layout {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(250px, 308px) minmax(0, 1fr);
   gap: 16px;
@@ -185,10 +221,11 @@ button:disabled {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  min-height: 640px;
+  gap: clamp(10px, 1.8vh, 16px);
+  min-height: 0;
+  height: 100%;
   border-radius: 8px;
-  padding: 20px;
+  padding: clamp(15px, 2vh, 20px);
   background:
     linear-gradient(130deg, transparent 0 42%, rgba(130, 168, 217, 0.035) 42.4%, transparent 43.2% 100%),
     linear-gradient(90deg, transparent 0 16%, rgba(255, 255, 255, 0.025) 16.2%, transparent 16.6% 100%),
@@ -202,7 +239,7 @@ button:disabled {
   inset: 150px 22px auto;
   height: 120px;
   pointer-events: none;
-  opacity: 0.18;
+  opacity: 0.06;
   background:
     linear-gradient(90deg, transparent 0 18px, rgba(157, 206, 177, 0.42) 19px 21px, transparent 22px),
     radial-gradient(circle at 20px 18px, rgba(227, 179, 101, 0.8) 0 3px, transparent 4px),
@@ -213,7 +250,7 @@ button:disabled {
 .eyebrow {
   display: block;
   margin-bottom: 8px;
-  color: var(--green);
+  color: rgba(142, 183, 162, 0.84);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -252,15 +289,16 @@ h1 {
 }
 
 .route-status p {
-  color: var(--muted);
+  color: rgba(142, 153, 149, 0.86);
   line-height: 1.55;
+  margin-bottom: 0;
 }
 
 .route-meta {
   width: min(100%, 230px);
   display: grid;
   gap: 7px;
-  margin-top: auto;
+  margin-top: 0;
   border: 1px solid rgba(205, 218, 207, 0.08);
   border-radius: 7px;
   padding: 10px 12px;
@@ -278,7 +316,7 @@ h1 {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 10px 14px;
-  color: var(--muted);
+  color: rgba(134, 148, 146, 0.88);
   font-size: 0.92rem;
 }
 
@@ -288,14 +326,35 @@ h1 {
   font-size: 0.92rem;
 }
 
+.progress-ticket {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  color: rgba(197, 145, 76, 0.74);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.progress-ticket::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 17px;
+  width: 8px;
+  height: 12px;
+  background: radial-gradient(circle at 100% 50%, rgba(13, 19, 20, 0.98) 0 5px, transparent 5.5px);
+}
+
 .progress-track {
   position: relative;
-  height: 9px;
+  height: 8px;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 1px;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 38px),
-    rgba(255, 255, 255, 0.055);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 23px),
+    rgba(255, 255, 255, 0.042);
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
 }
 
@@ -303,7 +362,7 @@ h1 {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(157, 206, 177, 0.82), var(--amber));
+  background: linear-gradient(90deg, rgba(166, 109, 46, 0.76), rgba(227, 179, 101, 0.92));
   transition: width 380ms ease;
 }
 
@@ -365,13 +424,33 @@ h1 {
 }
 
 .stop-timeline li.current {
-  color: var(--ink);
+  color: #ead7ad;
+  animation: current-stop-breathe 3.6s ease-in-out infinite;
 }
 
 .stop-timeline li.current span {
   border-color: rgba(227, 179, 101, 0.82);
   background: var(--amber);
-  box-shadow: 0 0 0 5px rgba(227, 179, 101, 0.13), 0 0 20px rgba(227, 179, 101, 0.28);
+  box-shadow: 0 0 0 6px rgba(227, 179, 101, 0.15), 0 0 20px rgba(227, 179, 101, 0.3);
+}
+
+.stop-timeline li.current span::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 3px;
+  width: 17px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(227, 179, 101, 0.66);
+}
+
+.route-status.preview-nextStop .stop-timeline li.current span {
+  box-shadow: 0 0 0 8px rgba(227, 179, 101, 0.2), 0 0 30px rgba(227, 179, 101, 0.44);
+}
+
+.route-status.preview-nextStop .stop-timeline li.current p {
+  color: #f1ddb0;
 }
 
 .stop-timeline li:last-child span {
@@ -381,9 +460,10 @@ h1 {
 
 .ride-core {
   display: grid;
-  grid-template-rows: minmax(300px, 1fr) auto auto;
-  gap: 10px;
+  grid-template-rows: minmax(260px, 1fr) auto auto;
+  gap: 8px;
   min-width: 0;
+  min-height: 0;
 }
 
 .ride-core.complete {
@@ -392,9 +472,9 @@ h1 {
 
 .text-panel {
   position: relative;
-  min-height: 166px;
+  min-height: clamp(130px, 19vh, 158px);
   border-radius: 8px;
-  padding: clamp(20px, 3vw, 30px);
+  padding: clamp(16px, 2.4vw, 24px);
   background:
     linear-gradient(90deg, rgba(227, 179, 101, 0.075), transparent 24%),
     var(--panel);
@@ -418,7 +498,7 @@ h1 {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
-  color: rgba(157, 206, 177, 0.68);
+  color: rgba(142, 183, 162, 0.62);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -428,9 +508,9 @@ h1 {
 .observation-text {
   max-width: 68ch;
   margin-bottom: 0;
-  color: var(--ink);
-  font-size: clamp(1.12rem, 1.7vw, 1.36rem);
-  line-height: 1.66;
+  color: #e8e1d1;
+  font-size: clamp(1.04rem, 1.45vw, 1.25rem);
+  line-height: 1.58;
   animation: fade-in 560ms ease both;
 }
 
@@ -459,7 +539,7 @@ h1 {
 .action-shell {
   border: 1px solid rgba(205, 218, 207, 0.1);
   border-radius: 8px;
-  padding: 12px;
+  padding: 10px;
   background: rgba(9, 13, 15, 0.44);
 }
 
@@ -482,7 +562,7 @@ h1 {
 .action-panel button {
   position: relative;
   overflow: hidden;
-  min-height: 62px;
+  min-height: 54px;
   border-radius: 6px;
   padding: 12px 13px;
   display: flex;
@@ -812,10 +892,28 @@ h1 {
   }
 }
 
+@keyframes current-stop-breathe {
+  0%,
+  100% {
+    text-shadow: 0 0 0 rgba(227, 179, 101, 0);
+  }
+
+  50% {
+    text-shadow: 0 0 11px rgba(227, 179, 101, 0.18);
+  }
+}
+
 @media (max-width: 860px) {
   .app-shell {
     width: min(100% - 24px, 720px);
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
     padding-top: 12px;
+  }
+
+  body {
+    overflow: auto;
   }
 
   .ride-layout {

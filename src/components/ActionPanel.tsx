@@ -19,7 +19,7 @@ type ActionPanelProps = {
 export function ActionPanel({ disabled, onPreview, onSelect }: ActionPanelProps) {
   return (
     <section className="action-shell">
-      <span className="action-label">Where your attention goes</span>
+      <span className="action-label">Choose where to look</span>
       <nav className="action-panel" aria-label="Ride actions">
         {actions.map(({ type, label, Icon }) => (
           <button

@@ -1,4 +1,4 @@
-import { Volume2, VolumeX } from "lucide-react";
+import { Headphones, Volume2, VolumeX } from "lucide-react";
 
 type AudioToggleProps = {
   enabled: boolean;
@@ -22,11 +22,11 @@ export function AudioToggle({
   return (
     <div className="audio-control">
       <button type="button" className="audio-toggle" onClick={onToggle} aria-pressed={enabled}>
-        <Icon aria-hidden="true" size={18} />
-        <span>{enabled ? "Ambient on" : "Ambient off"}</span>
+        <Icon aria-hidden="true" size={16} />
+        <span>ambient: {enabled ? "on" : "off"}</span>
       </button>
       <label className="volume-control">
-        <span>Volume</span>
+        <span>engine hum</span>
         <input
           type="range"
           min="0"
@@ -39,7 +39,8 @@ export function AudioToggle({
         <strong>{volume}</strong>
       </label>
       <label className="volume-control speed-control">
-        <span>Melody</span>
+        <Headphones aria-hidden="true" size={13} />
+        <span>piano line</span>
         <input
           type="range"
           min="55"
