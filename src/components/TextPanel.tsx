@@ -5,9 +5,16 @@ type TextPanelProps = {
   latestDiscovery?: string;
   activeStoryline?: string;
   actionsUntilStop: number;
+  currentStopName: string;
 };
 
-export function TextPanel({ observation, latestDiscovery, activeStoryline, actionsUntilStop }: TextPanelProps) {
+export function TextPanel({
+  observation,
+  latestDiscovery,
+  activeStoryline,
+  actionsUntilStop,
+  currentStopName,
+}: TextPanelProps) {
   const stopRhythm =
     actionsUntilStop === 1 ? "1 glance until next stop" : `${actionsUntilStop} glances until next stop`;
 
@@ -15,6 +22,7 @@ export function TextPanel({ observation, latestDiscovery, activeStoryline, actio
     <section className="text-panel" aria-live="polite">
       <div className="text-panel-header">
         <span>{observation.kind === "transition" ? "Doors opening" : "Observation log"}</span>
+        <span>02:17 / {currentStopName}</span>
         <span>{stopRhythm}</span>
       </div>
       <p key={observation.text} className="observation-text">

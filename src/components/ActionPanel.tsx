@@ -12,16 +12,27 @@ const actions: Array<{ type: ActionType; label: string; Icon: typeof Wind }> = [
 
 type ActionPanelProps = {
   disabled: boolean;
+  onPreview?: (action?: ActionType) => void;
   onSelect: (action: ActionType) => void;
 };
 
-export function ActionPanel({ disabled, onSelect }: ActionPanelProps) {
+export function ActionPanel({ disabled, onPreview, onSelect }: ActionPanelProps) {
   return (
     <section className="action-shell">
       <span className="action-label">Where your attention goes</span>
       <nav className="action-panel" aria-label="Ride actions">
         {actions.map(({ type, label, Icon }) => (
-          <button key={type} type="button" disabled={disabled} onClick={() => onSelect(type)}>
+          <button
+            key={type}
+            type="button"
+            data-action={type}
+            disabled={disabled}
+            onBlur={() => onPreview?.(undefined)}
+            onClick={() => onSelect(type)}
+            onFocus={() => onPreview?.(type)}
+            onMouseEnter={() => onPreview?.(type)}
+            onMouseLeave={() => onPreview?.(undefined)}
+          >
             <Icon aria-hidden="true" size={18} />
             <span>{label}</span>
           </button>

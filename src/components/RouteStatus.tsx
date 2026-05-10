@@ -17,8 +17,16 @@ export function RouteStatus({ session, observations, actionsUntilStop }: RouteSt
     <aside className="route-status" aria-label="Route status">
       <div>
         <span className="eyebrow">Now riding</span>
-        <h1>{route.name}</h1>
+        <h1>
+          <span className="route-pill">88</span>
+          {route.name.replace("Route 88 - ", "")}
+        </h1>
         <p>{route.description}</p>
+      </div>
+      <div className="route-meta" aria-label="Service details">
+        <span>02:17 a.m.</span>
+        <span>eastbound</span>
+        <span>light rain</span>
       </div>
       <div className="status-grid">
         <span>Current stop</span>

@@ -66,6 +66,7 @@ export default function App() {
   const [latestDiscoveryId, setLatestDiscoveryId] = useState<string | undefined>();
   const [discoveriesOpen, setDiscoveriesOpen] = useState(false);
   const [ending, setEnding] = useState(() => selectEnding(createRideSession(), defaultProgress));
+  const [attentionPreview, setAttentionPreview] = useState<ActionType | undefined>();
   const audioRef = useRef<ReturnType<typeof createAmbientEngine> | null>(null);
 
   const route = routes.find((item) => item.id === session.routeId) ?? routes[0];
@@ -154,6 +155,7 @@ export default function App() {
 
   function handleSelectAction(actionType: ActionType) {
     if (session.isComplete) return;
+    setAttentionPreview(undefined);
 
     const snippet = selectSnippet(session, actionType, progress);
     let nextProgress = progress;
@@ -253,7 +255,7 @@ export default function App() {
       <div className="ride-layout">
         <RouteStatus session={session} observations={session.actionCount} actionsUntilStop={actionsUntilStop} />
         <div className={session.isComplete ? "ride-core complete" : "ride-core"}>
-          <BusScene session={session} ambientEnabled={progress.audioEnabled} />
+          <BusScene session={session} ambientEnabled={progress.audioEnabled} attentionPreview={attentionPreview} />
           {session.isComplete ? (
             <RideSummary
               routeName={route.name}
@@ -271,8 +273,9 @@ export default function App() {
                 latestDiscovery={discoveredTitle}
                 activeStoryline={activeStoryline}
                 actionsUntilStop={actionsUntilStop}
+                currentStopName={route.stops[session.currentStopIndex]?.name ?? route.stops[0].name}
               />
-              <ActionPanel disabled={session.isComplete} onSelect={handleSelectAction} />
+              <ActionPanel disabled={session.isComplete} onPreview={setAttentionPreview} onSelect={handleSelectAction} />
             </>
           )}
         </div>
