@@ -2,12 +2,19 @@ import type { RideSession } from "../types";
 
 type BusSceneProps = {
   session: RideSession;
+  ambientEnabled: boolean;
 };
 
-export function BusScene({ session }: BusSceneProps) {
+export function BusScene({ session, ambientEnabled }: BusSceneProps) {
   return (
     <section className="bus-scene" aria-label="Stylized night bus interior">
       <div className="route-badge">88</div>
+      <div className={ambientEnabled ? "music-meter active" : "music-meter"} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="bus-ceiling">
         <span />
         <span />
@@ -32,7 +39,7 @@ export function BusScene({ session }: BusSceneProps) {
         <div className="floor-glow" />
       </div>
       <div className="scene-caption">
-        Stop {session.currentStopIndex + 1} · {session.moodTag} ride
+        Stop {session.currentStopIndex + 1} / {session.moodTag} ride
       </div>
     </section>
   );

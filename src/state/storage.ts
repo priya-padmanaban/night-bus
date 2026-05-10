@@ -6,6 +6,8 @@ export const defaultProgress: SavedProgress = {
   discoveredIds: [],
   completedRideCount: 0,
   audioEnabled: false,
+  audioVolume: 78,
+  melodySpeed: 100,
   firstDiscoveredAt: {},
 };
 
@@ -31,6 +33,8 @@ export function loadProgress(): SavedProgress {
       discoveredIds: [...new Set(parsed.discoveredIds.filter((id) => typeof id === "string"))],
       completedRideCount: Math.max(0, parsed.completedRideCount),
       audioEnabled: parsed.audioEnabled,
+      audioVolume: Math.min(100, Math.max(0, typeof parsed.audioVolume === "number" ? parsed.audioVolume : defaultProgress.audioVolume)),
+      melodySpeed: Math.min(180, Math.max(55, typeof parsed.melodySpeed === "number" ? parsed.melodySpeed : defaultProgress.melodySpeed)),
       firstDiscoveredAt: parsed.firstDiscoveredAt ?? {},
     };
   } catch {

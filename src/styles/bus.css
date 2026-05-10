@@ -1,6 +1,6 @@
 .bus-scene {
   position: relative;
-  min-height: 390px;
+  min-height: 370px;
   overflow: hidden;
   border: 1px solid rgba(205, 218, 207, 0.14);
   border-radius: 8px;
@@ -12,6 +12,26 @@
     inset 0 0 80px rgba(0, 0, 0, 0.55),
     0 24px 80px rgba(0, 0, 0, 0.36);
   animation: bus-sway 6s ease-in-out infinite;
+}
+
+.ride-core.complete .bus-scene {
+  min-height: 270px;
+}
+
+.ride-core.complete .window {
+  inset: 48px 7% 86px;
+}
+
+.ride-core.complete .interior {
+  height: 96px;
+}
+
+.ride-core.complete .seat {
+  height: 52px;
+}
+
+.ride-core.complete .pole {
+  height: 190px;
 }
 
 .route-badge {
@@ -30,6 +50,52 @@
   font-size: 1.05rem;
   font-weight: 800;
   box-shadow: 0 0 24px rgba(227, 179, 101, 0.13);
+}
+
+.music-meter {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: 82px;
+  width: 50px;
+  height: 28px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid rgba(157, 206, 177, 0.18);
+  border-radius: 6px;
+  background: rgba(7, 12, 13, 0.46);
+  opacity: 0.42;
+}
+
+.music-meter span {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(157, 206, 177, 0.86);
+  transform-origin: bottom;
+}
+
+.music-meter.active {
+  opacity: 1;
+  box-shadow: 0 0 20px rgba(157, 206, 177, 0.1);
+}
+
+.music-meter.active span {
+  animation: meter-rise 2.4s ease-in-out infinite;
+}
+
+.music-meter.active span:nth-child(2) {
+  animation-delay: 280ms;
+}
+
+.music-meter.active span:nth-child(3) {
+  animation-delay: 560ms;
+}
+
+.music-meter.active span:nth-child(4) {
+  animation-delay: 840ms;
 }
 
 .bus-ceiling {
@@ -146,7 +212,7 @@
 .interior {
   position: absolute;
   inset: auto 0 0;
-  height: 145px;
+  height: 136px;
   background:
     radial-gradient(ellipse at 50% 100%, rgba(227, 179, 101, 0.16), transparent 45%),
     linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.46)),
@@ -182,7 +248,7 @@
 }
 
 .seat {
-  height: 72px;
+  height: 68px;
   border-radius: 18px 18px 6px 6px;
   background:
     linear-gradient(180deg, rgba(57, 73, 70, 0.98), rgba(25, 32, 33, 0.98)),
@@ -256,7 +322,7 @@
 .scene-caption {
   position: absolute;
   left: 16px;
-  bottom: 14px;
+  bottom: 12px;
   border: 1px solid rgba(205, 218, 207, 0.12);
   border-radius: 6px;
   padding: 7px 10px;
@@ -297,6 +363,17 @@
   }
 }
 
+@keyframes meter-rise {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+
+  45% {
+    transform: scaleY(3.2);
+  }
+}
+
 @media (max-width: 640px) {
   .bus-scene {
     min-height: 330px;
@@ -315,4 +392,10 @@
   .seat:nth-child(n + 3) {
     display: none;
   }
+
+  .music-meter {
+    left: auto;
+    right: 18px;
+  }
+
 }

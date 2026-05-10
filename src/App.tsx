@@ -7,6 +7,7 @@ import { DiscoveryPanel } from "./components/DiscoveryPanel";
 import { RideSummary } from "./components/RideSummary";
 import { RouteStatus } from "./components/RouteStatus";
 import { TextPanel } from "./components/TextPanel";
+import { createAmbientEngine } from "./audio/ambient";
 import { discoveries, endings, getStorylineTitle } from "./data/content";
 import { routes } from "./data/routes";
 import { createRideSession } from "./state/rideReducer";
@@ -55,49 +56,6 @@ function selectEnding(session: RideSession, progress: SavedProgress) {
   return weightedRandom(best);
 }
 
-function createAmbientEngine() {
-  const AudioContextCtor = window.AudioContext ?? window.webkitAudioContext;
-  if (!AudioContextCtor) return null;
-
-  const context = new AudioContextCtor();
-  const master = context.createGain();
-  master.gain.value = 0.025;
-  master.connect(context.destination);
-
-  const lowOsc = context.createOscillator();
-  const lowGain = context.createGain();
-  lowOsc.type = "sine";
-  lowOsc.frequency.value = 58;
-  lowGain.gain.value = 0.5;
-  lowOsc.connect(lowGain);
-  lowGain.connect(master);
-
-  const tremolo = context.createOscillator();
-  const tremoloGain = context.createGain();
-  tremolo.frequency.value = 0.18;
-  tremoloGain.gain.value = 0.01;
-  tremolo.connect(tremoloGain);
-  tremoloGain.connect(master.gain);
-
-  lowOsc.start();
-  tremolo.start();
-
-  return {
-    context,
-    stop: () => {
-      lowOsc.stop();
-      tremolo.stop();
-      context.close();
-    },
-  };
-}
-
-declare global {
-  interface Window {
-    webkitAudioContext?: typeof AudioContext;
-  }
-}
-
 export default function App() {
   const [progress, setProgress] = useState<SavedProgress>(() => loadProgress());
   const [session, setSession] = useState<RideSession>(() => createRideSession());
@@ -135,10 +93,26 @@ export default function App() {
   }, [latestDiscoveryId]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0 });
     return () => {
       audioRef.current?.stop();
     };
   }, []);
+
+  useEffect(() => {
+    if (!progress.audioEnabled) return;
+
+    audioRef.current ??= createAmbientEngine(progress.audioVolume, progress.melodySpeed);
+    audioRef.current?.setVolume(progress.audioVolume);
+    audioRef.current?.setMelodySpeed(progress.melodySpeed);
+    const resumeAmbient = () => audioRef.current?.resume();
+    window.addEventListener("pointerdown", resumeAmbient);
+    window.addEventListener("keydown", resumeAmbient);
+    return () => {
+      window.removeEventListener("pointerdown", resumeAmbient);
+      window.removeEventListener("keydown", resumeAmbient);
+    };
+  }, [progress.audioEnabled, progress.audioVolume, progress.melodySpeed]);
 
   function updateProgress(next: SavedProgress) {
     setProgress(next);
@@ -149,7 +123,8 @@ export default function App() {
     const audioEnabled = !progress.audioEnabled;
 
     if (audioEnabled && !audioRef.current) {
-      audioRef.current = createAmbientEngine();
+      audioRef.current = createAmbientEngine(progress.audioVolume, progress.melodySpeed);
+      audioRef.current?.resume();
     } else if (!audioEnabled && audioRef.current) {
       audioRef.current.stop();
       audioRef.current = null;
@@ -158,12 +133,23 @@ export default function App() {
     updateProgress({ ...progress, audioEnabled });
   }
 
+  function handleAudioVolumeChange(audioVolume: number) {
+    audioRef.current?.setVolume(audioVolume);
+    updateProgress({ ...progress, audioVolume });
+  }
+
+  function handleMelodySpeedChange(melodySpeed: number) {
+    audioRef.current?.setMelodySpeed(melodySpeed);
+    updateProgress({ ...progress, melodySpeed });
+  }
+
   function completeRide(nextSession: RideSession, latestProgress = progress) {
     setSession({ ...nextSession, isComplete: true });
     const completedProgress = { ...latestProgress, completedRideCount: latestProgress.completedRideCount + 1 };
     updateProgress(completedProgress);
     setEnding(selectEnding(nextSession, completedProgress));
     setObservation({ kind: "ending", text: "The last doors open into depot light. The ride has finished, though the night has not." });
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0 }));
   }
 
   function handleSelectAction(actionType: ActionType) {
@@ -232,11 +218,17 @@ export default function App() {
     });
     setLatestDiscoveryId(undefined);
     setEnding(selectEnding(createRideSession(), progress));
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0 }));
   }
 
   function handleResetProgress() {
     resetProgress();
-    const next = { ...defaultProgress, audioEnabled: progress.audioEnabled };
+    const next = {
+      ...defaultProgress,
+      audioEnabled: progress.audioEnabled,
+      audioVolume: progress.audioVolume,
+      melodySpeed: progress.melodySpeed,
+    };
     updateProgress(next);
     setDiscoveriesOpen(false);
   }
@@ -244,7 +236,14 @@ export default function App() {
   return (
     <main className="app-shell">
       <div className="topbar">
-        <AudioToggle enabled={progress.audioEnabled} onToggle={handleAudioToggle} />
+        <AudioToggle
+          enabled={progress.audioEnabled}
+          melodySpeed={progress.melodySpeed}
+          volume={progress.audioVolume}
+          onMelodySpeedChange={handleMelodySpeedChange}
+          onToggle={handleAudioToggle}
+          onVolumeChange={handleAudioVolumeChange}
+        />
         <button type="button" className="discoveries-button" onClick={() => setDiscoveriesOpen(true)}>
           <BookOpen aria-hidden="true" size={18} />
           <span>{progress.discoveredIds.length} fragments</span>
@@ -253,8 +252,8 @@ export default function App() {
 
       <div className="ride-layout">
         <RouteStatus session={session} observations={session.actionCount} actionsUntilStop={actionsUntilStop} />
-        <div className="ride-core">
-          <BusScene session={session} />
+        <div className={session.isComplete ? "ride-core complete" : "ride-core"}>
+          <BusScene session={session} ambientEnabled={progress.audioEnabled} />
           {session.isComplete ? (
             <RideSummary
               routeName={route.name}

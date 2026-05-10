@@ -100,6 +100,8 @@ export type SavedProgress = {
   discoveredIds: string[];
   completedRideCount: number;
   audioEnabled: boolean;
+  audioVolume: number;
+  melodySpeed: number;
   firstDiscoveredAt: Record<string, string>;
 };
 

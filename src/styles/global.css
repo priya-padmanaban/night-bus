@@ -71,14 +71,31 @@ button:disabled {
   width: min(1220px, calc(100% - 32px));
   margin: 0 auto;
   min-height: 100vh;
-  padding: 18px 0 28px;
+  padding: 12px 0 22px;
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-bottom: 12px;
+  margin: -4px 0 10px;
+  padding: 4px 0 6px;
+  background: linear-gradient(180deg, rgba(8, 12, 14, 0.96), rgba(8, 12, 14, 0.64) 76%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.audio-control {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 10px 0 0;
+  background: rgba(14, 20, 22, 0.72);
 }
 
 .audio-toggle,
@@ -93,6 +110,57 @@ button:disabled {
   padding: 0 13px;
   color: rgba(238, 243, 238, 0.88);
   background: rgba(14, 20, 22, 0.72);
+}
+
+.audio-control .audio-toggle {
+  border-color: transparent;
+  background: transparent;
+}
+
+.audio-toggle[aria-pressed="true"] {
+  border-color: rgba(157, 206, 177, 0.46);
+  color: #f1fff4;
+  background:
+    linear-gradient(90deg, rgba(157, 206, 177, 0.13), rgba(227, 179, 101, 0.08)),
+    rgba(14, 20, 22, 0.8);
+}
+
+.audio-control:has(.audio-toggle[aria-pressed="true"]) {
+  border-color: rgba(157, 206, 177, 0.46);
+  background:
+    linear-gradient(90deg, rgba(157, 206, 177, 0.09), rgba(227, 179, 101, 0.045)),
+    rgba(14, 20, 22, 0.8);
+}
+
+.volume-control {
+  width: 176px;
+  display: grid;
+  grid-template-columns: auto minmax(64px, 1fr) 3.4ch;
+  gap: 8px;
+  align-items: center;
+  color: rgba(238, 243, 238, 0.72);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.volume-control span {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.volume-control strong {
+  color: var(--ink);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.volume-control input {
+  width: 100%;
+  accent-color: var(--green);
+}
+
+.speed-control input {
+  accent-color: var(--amber);
 }
 
 .ride-layout {
@@ -115,8 +183,8 @@ button:disabled {
 .route-status {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  min-height: 690px;
+  gap: 18px;
+  min-height: 640px;
   border-radius: 8px;
   padding: 20px;
   background:
@@ -239,9 +307,13 @@ h1 {
 
 .ride-core {
   display: grid;
-  grid-template-rows: minmax(320px, 1fr) auto auto;
-  gap: 12px;
+  grid-template-rows: minmax(300px, 1fr) auto auto;
+  gap: 10px;
   min-width: 0;
+}
+
+.ride-core.complete {
+  grid-template-rows: auto auto;
 }
 
 .text-panel {
@@ -252,6 +324,17 @@ h1 {
   background:
     linear-gradient(90deg, rgba(227, 179, 101, 0.075), transparent 24%),
     var(--panel);
+}
+
+.text-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, transparent 0 18%, rgba(255, 255, 255, 0.045) 20%, transparent 23% 100%);
+  opacity: 0.54;
 }
 
 .text-panel-header {
@@ -348,20 +431,20 @@ h1 {
 
 .ride-summary {
   border-radius: 8px;
-  padding: clamp(24px, 5vw, 46px);
+  padding: clamp(22px, 4vw, 38px);
 }
 
 .ride-summary h2 {
-  margin-bottom: 16px;
-  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  margin-bottom: 14px;
+  font-size: clamp(1.72rem, 3.6vw, 3rem);
   line-height: 1;
 }
 
 .ride-summary p {
   max-width: 58ch;
   color: var(--muted);
-  font-size: 1.08rem;
-  line-height: 1.7;
+  font-size: 1.02rem;
+  line-height: 1.62;
 }
 
 .ride-summary button {
@@ -376,7 +459,7 @@ h1 {
   display: inline-flex;
   gap: 14px;
   align-items: center;
-  margin: 10px 0 18px;
+  margin: 8px 0 14px;
   color: var(--muted);
 }
 
@@ -649,6 +732,21 @@ h1 {
   .topbar button {
     flex: 1;
     padding-inline: 10px;
+  }
+
+  .audio-control {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: stretch;
+    padding: 0 10px 8px;
+  }
+
+  .audio-control .audio-toggle {
+    flex: 1 1 100%;
+  }
+
+  .volume-control {
+    width: 100%;
   }
 
   .action-panel {
